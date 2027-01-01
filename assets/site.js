@@ -1,0 +1,3 @@
+const navButton=document.querySelector('.menu-btn');const nav=document.querySelector('.navlinks');if(navButton&&nav){navButton.addEventListener('click',()=>{const open=nav.classList.toggle('open');navButton.setAttribute('aria-expanded',String(open));});}
+const current=location.pathname.replace(/\/$/,'')||'/';document.querySelectorAll('.navlinks a').forEach(a=>{const href=new URL(a.href).pathname.replace(/\/$/,'')||'/';if(href===current)a.classList.add('active')});
+const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
